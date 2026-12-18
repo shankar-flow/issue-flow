@@ -1,6 +1,8 @@
 // server/src/index.ts
 import express, { Request, Response } from "express";
 import cors from "cors";
+import authRouter from "./routes/auth.routes.js";
+import projectsRouter from "./routes/projects.routes.js";
 import issuesRouter from "./routes/issues.routes.js";
 
 const app = express();
@@ -25,6 +27,8 @@ app.get("/health", (_req: Request, res: Response<HealthResponse>) => {
   });
 });
 
+app.use("/api/auth", authRouter);
+app.use("/api/projects", projectsRouter);
 app.use("/api/issues", issuesRouter);
 
 app.listen(PORT, () => {

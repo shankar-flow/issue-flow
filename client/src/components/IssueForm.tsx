@@ -1,12 +1,10 @@
 // client/src/components/IssueForm.tsx
 import { useState, type FormEvent } from "react";
-import type { CreateIssueInput, Priority } from "../types/issue";
+import { PRIORITIES, type CreateIssueInput, type Priority } from "../types/issue";
 
 interface IssueFormProps {
   onCreateIssue: (input: CreateIssueInput) => Promise<void>;
 }
-
-const PRIORITIES: Priority[] = ["LOW", "MEDIUM", "HIGH", "URGENT"];
 
 export function IssueForm({ onCreateIssue }: IssueFormProps) {
   const [title, setTitle] = useState<string>("");
@@ -30,7 +28,7 @@ export function IssueForm({ onCreateIssue }: IssueFormProps) {
     try {
       await onCreateIssue({
         title: trimmedTitle,
-        description: description.trim() || undefined,
+        description: description.trim() || null,
         priority,
       });
 
